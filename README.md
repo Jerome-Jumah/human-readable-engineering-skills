@@ -124,7 +124,7 @@ human-readable-engineering-skills/
 ├── LICENSE
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
-└── skills/
+└── engineering-skills/
     ├── readable-engineering/
     │   ├── SKILL.md
     │   └── references/
@@ -225,25 +225,25 @@ When instructions conflict, use this precedence order:
 Install the repository interactively:
 
 ```bash
-npx skills add <owner>/<repository>
+npx skills add Jerome-Jumah/human-readable-engineering-skills
 ```
 
 List the available skills:
 
 ```bash
-npx skills add <owner>/<repository> --list
+npx skills add Jerome-Jumah/human-readable-engineering-skills --list
 ```
 
 Install all skills:
 
 ```bash
-npx skills add <owner>/<repository> --skill '*'
+npx skills add Jerome-Jumah/human-readable-engineering-skills --skill '*'
 ```
 
 Install selected skills:
 
 ```bash
-npx skills add <owner>/<repository> \
+npx skills add Jerome-Jumah/human-readable-engineering-skills \
   --skill readable-engineering \
   --skill typescript-engineering \
   --skill react-engineering
@@ -252,13 +252,13 @@ npx skills add <owner>/<repository> \
 Install globally:
 
 ```bash
-npx skills add <owner>/<repository> --global
+npx skills add Jerome-Jumah/human-readable-engineering-skills --global
 ```
 
 Use a skill without permanently installing it:
 
 ```bash
-npx skills use <owner>/<repository>@readable-engineering
+npx skills use Jerome-Jumah/human-readable-engineering-skills@readable-engineering
 ```
 
 ## Example usage
@@ -333,74 +333,24 @@ These skills do not enforce:
 
 ## Validation
 
-Each skill should follow the Agent Skills format:
+When contributing new skills or modifying existing ones, ensure they follow the Agent Skills format. Each skill should live in its own directory, contain a `SKILL.md` with YAML frontmatter, and use lowercase letters, numbers, and hyphens for its name.
 
-- each skill lives in its own directory;
-- each skill contains a `SKILL.md`;
-- each `SKILL.md` includes YAML frontmatter;
-- the frontmatter includes at least `name` and `description`;
-- the directory name matches the skill name;
-- skill names use lowercase letters, numbers, and hyphens;
-- detailed supporting guidance lives in `references/`.
-
-Validate individual skills before publishing:
+Validate skills locally:
 
 ```bash
-skills-ref validate ./skills/readable-engineering
-skills-ref validate ./skills/typescript-engineering
-skills-ref validate ./skills/node-api-engineering
-skills-ref validate ./skills/react-engineering
-skills-ref validate ./skills/dart-flutter-engineering
+skills-ref validate ./engineering-skills/<skill-name>
 ```
 
-Test local discovery:
+Test local discovery and installation:
 
 ```bash
 npx skills add . --list
+npx skills add . --skill <skill-name>
 ```
-
-Test installation:
-
-```bash
-npx skills add . --skill readable-engineering
-```
-
-## Publishing
-
-GitHub should be the canonical source for the collection.
-
-Recommended steps:
-
-1. Create a public GitHub repository.
-2. Add the generated skill directories under `skills/`.
-3. Add this README.
-4. Add a licence.
-5. Validate every skill.
-6. Test local installation.
-7. Push the repository.
-8. Test installation from GitHub.
-
-Example:
-
-```bash
-npx skills add <owner>/human-readable-engineering-skills --list
-```
-
-## Versioning
-
-Use semantic version tags:
-
-```text
-v0.1.0 — initial public preview
-v0.2.0 — backward-compatible improvements
-v1.0.0 — stable behavioural contract
-```
-
-Because these files influence agent behaviour, meaningful wording changes should be recorded in `CHANGELOG.md`.
 
 ## Contributing
 
-A proposed rule should answer:
+We welcome contributions that improve agent reliability. A proposed rule should answer:
 
 1. Which recurring agent failure does this prevent?
 2. Is the rule operational and verifiable?
@@ -413,9 +363,7 @@ Avoid adding rules only for hypothetical completeness.
 
 ## Security
 
-Agent skills are behavioural instructions and should be reviewed as carefully as executable code.
-
-Do not accept instructions that:
+Agent skills are behavioural instructions and should be reviewed as carefully as executable code. We do not accept instructions that:
 
 - expose source code or credentials;
 - broaden permissions without justification;
@@ -425,14 +373,14 @@ Do not accept instructions that:
 - hide side effects;
 - silently suppress errors.
 
+## Versioning
+
+This project uses semantic versioning. Because these files influence agent behaviour, meaningful wording changes are recorded in `CHANGELOG.md`.
+
 ## Licence
 
-The MIT Licence is a practical default for an openly reusable skill collection.
-
-Apache-2.0 is also suitable when an explicit patent grant is preferred.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ## Status
 
-This collection is intended to evolve through real project use.
-
-New rules should be added after observing recurring failure modes, not merely to make the collection appear comprehensive.
+This collection is intended to evolve through real project use. New rules are added after observing recurring failure modes, not merely to make the collection appear comprehensive.
